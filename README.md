@@ -1,8 +1,12 @@
-# Athletic Lab — Personal Athletic Operating System v3.3.5
+# Athletic Lab — Personal Athletic Operating System v3.3.6
 
 Local-only personal training prototype. Separate from official native Athletic Lab. Static HTML/CSS/JS, localStorage, GitHub Pages. No backend, paid service, external runtime dependency or AI API. V3.3 adds an opt-in experimental service worker for the public HTML shell only. For healthy adults; not clinical or professional coaching advice.
 
-## V3.3.1–V3.3.5 Visual Coaching (current)
+## V3.3.6 — Animation Motion Renderer (current)
+
+All 70 exercise animations (60 main, 10 warm/cool; practice reuses its exercise) now render with a shared articulated 2D figure in `src/motion.js`: differentiated limbs, head/profile, clothing, shoes, equipment/support, fixed framing, movement phase and focus cue. Ten exercises use complete continuous cycles, including marching, walking/carries, arm circles and alternating exercises. Remaining 60 retain existing endpoints with new rendering, selected arc interpolation and press/calf endpoint corrections. Static guide, Form Check and muscle map panels remain as in the prior version. Educational schematic, not motion capture, human video, or professional biomechanical validation; review the exact variation and instruction. No training policy, storage or install changes. The isolated /preview/ remains the old pilot comparison. Test `python3 tests/motion-browser.py` with Playwright; see QA.md for exact scope, 70 × 25 samples at two viewports and remaining acceptance. Rebuild with `python3 scripts/sync-embedded.py`.
+
+## V3.3.1–V3.3.5 Visual Coaching (historical)
 
 Main app: https://vaxxine.github.io/athletic-lab-html/ . Isolated seven-exercise V3.3.1 visual preview: https://vaxxine.github.io/athletic-lab-html/preview/ . Preview uses a different storage key, does not use the live checkpoint/offline actions, and is not a separate origin/security boundary. Do not import private backups there.
 

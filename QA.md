@@ -1,3 +1,23 @@
+# QA — v3.3.6 Motion Renderer
+
+Baseline v3.3.5 commit 4b69ec2e5f974bf9c3e77836f1fb19a7a28393cf / index blob 9ab22315d6fdd8b1d738e76cf46a3d6b3fd38f9e. Final tested index blob 08b257bda9a050ea8d797ac679c1adb9fd284f8f.
+
+## Executed
+- Shared Animation panel now uses motion.js for all 70 distinct guides (60 main + 10 warm/cool; practice reuses the exercise). New illustrated body contours, profile, clothes/shoes, differentiated limbs, equipment/support, fixed per-exercise framing, motion label and focus cue. No storage/engine changes. Existing static Quick Visual Guide, Form Check and muscle maps retained.
+- 10 continuous cycles (march, slow, carry, suitcase, kbcarry, circle, altcurl, bug, bird, heelTap): gait uses alternating stance/swing, circles use periodic orbit, alternate movements use phased pose sequences. Other exercises use prior endpoints with a shared renderer; selected free limb arcs use polar interpolation; selected press/calf endpoints adjusted. Not a calibrated joint rig. References: https://www.nhs.uk/live-well/exercise/how-to-warm-up-before-exercising/ and https://www.nasm.org/resource-center/exercise-library.
+- tests/motion-browser.py: Chromium 320/390 px, synthetic storage, instrumented test copy with recalculated CSP. 70 x 25 finite, nonstatic, in-frame coordinate samples at each width (3,500 samples total); 10 continuous loop closures; marching stance/lift alternation; actual play/pause, scrubbing, mode switch, reduced motion, no overflow/page errors. Inspected sample March and Goblet Squat screenshots. Frame test checks joint coordinates, not every visual contour or physical accuracy.
+- Node inline syntax and embedded/CSP sync: pass. tests/visual-coaching.py all 70 guides and guided set/save at both widths: pass on final source.
+- Seven historical browser regression suites and hardening-browser.py all exit 0 on candidate before final CSS max-height and gait stance coordinate adjustment. Motion and visual-coaching suites re-run after final adjustment: pass. Existing tests' release string expectations updated where present. Node crypto and mock local-first tests pass on candidate before final presentation adjustment.
+
+## Limits / acceptance
+This is vector 2D artwork, not photorealistic human video, motion capture or a professional biomechanics review. 60 noncontinuous motion paths still rely on prior endpoints; per-exercise physical technique, all angles/support contacts, projected rotation and first-glance comprehension require human review. Generic direction arrows indicate the selected moving joint's displacement, not an exact movement path. Static comparisons remain legacy diagrams. Real Android/HTTPS/IndexedDB/offline tests remain open; browser harness uses mock localStorage. No change to training routine, data schema, backup policy or installation identity. Preserve private backup and refresh the existing app; verify release number. Try Animation for March, Arm Circles, then main and cool-down exercises; report any unclear exercise by exact name. The old isolated preview is intentionally unchanged.
+
+## Reproduce
+python3 scripts/sync-embedded.py --check; python3 tests/motion-browser.py; python3 tests/visual-coaching.py; python3 tests/hardening-browser.py; node tests/backup-crypto.test.cjs; node tests/local-first.test.cjs; each regression script except fixtures.py. Python Playwright/Chromium required for dev only.
+
+---
+Historical QA below.
+
 # QA — v3.3.5 Visual Coaching
 
 Baseline live v3.3.0 bf493e6454edd59e58bc4f65804d52a891046e6b. Isolated v3.3.1 preview commit 0bb29956ed2c4434725a333732323f993362eb58; Pages deployment success observed. Final tested index.html Git blob 9ab22315d6fdd8b1d738e76cf46a3d6b3fd38f9e.

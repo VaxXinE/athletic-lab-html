@@ -18,7 +18,8 @@ for name, begin, end in [('theme.css', '/* BEGIN EMBEDDED theme.css */', '/* END
                          ('planner.js', '// BEGIN EMBEDDED planner.js', '// END EMBEDDED planner.js'),
                          ('lifecycle.js', '// BEGIN EMBEDDED lifecycle.js', '// END EMBEDDED lifecycle.js'),
                          ('hardening.js', '// BEGIN EMBEDDED hardening.js', '// END EMBEDDED hardening.js'),
-                         ('coaching.js', '// BEGIN EMBEDDED coaching.js', '// END EMBEDDED coaching.js')]:
+                         ('coaching.js', '// BEGIN EMBEDDED coaching.js', '// END EMBEDDED coaching.js'),
+                         ('motion.js', '// BEGIN EMBEDDED motion.js', '// END EMBEDDED motion.js')]:
     start = begin + '\n'
     if html.count(start) != 1 or html.count(end) != 1:
         raise SystemExit('Missing or duplicate marker: ' + name)
