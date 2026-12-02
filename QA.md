@@ -1,18 +1,29 @@
-# QA — v3.0.0
-Baseline 9f720e39b486a0a18c6ff7208fc18aa96bdf4dea; tested final index.html Git blob 8e10a09fb0d94c9bc2d205e42fdfe30e3fb12a5f.
+# QA — v3.3.0
+Baseline 896f4db6d11e93babf353b6d3a4bde3cbab92231 (Pages success verified). Final HTML Git blob 064a0e3e62421b676a2e0e176e6fdf72ca56cb95.
 
-## Executed on final source
-- Baseline V2.9 Pages deployment success confirmed; local baseline Git blob matched.
-- Node --check inline script; sync-embedded.py --check, module/source hash verification: pass.
-- Chromium 320x844, set_content with mock localStorage and synthetic legacy block fixture: V2.9 history unchanged, missing lifecycle baseline remains unknown; Today/Coach/Program links; goal tracking/escape of HTML-like text, archive/reactivate; explicit current-target capture (Captured); partial actual, missed skip/reopen; weekly review and premature close guard; close reviewed past block; next candidate from 0/6 complete slots suggests 2 days and audit with rationale: pass.
-- Same-week reschedule: rejects collision with another resistance slot; moves untouched missed slot to current date with check-in, retains original captured baseline/history, updates calendar weekday and draft date; explicit Today agenda open: pass.
-- New two-week block captures Original baselines; performance text report download content; bad cross-reference backup rejected without data mutation; valid backup import and mock reload preserve lifecycle; 320px no horizontal overflow in Program, simulated storage conflict does not overwrite sentinel, no uncaught page errors: pass.
-- Adjacent applied-block Sunday-to-Monday spacing guard rejects preview: pass.
-- Six older Chromium suites rerun on final source (exit status 0 each): V2.9 flexible multiweek/deload/two-day/stale preview/conditioning; V2.7 UI/theme/undo/backup/restore; V2.5 profile/program/conditioning/trend; V2.0 Coach/progression/audit/guards; V1.8.9 calendar/sports/analytics/CSV; V1.8.2–1.8.6 migration/guided timer/equipment/readiness/backup/conflict. 390px mobile layout and navigation covered. Version expectations adapted for new release. Harnesses use mock storage; real browser persistence was not exercised.
-- Native Node Web Crypto existing backup-crypto.test.cjs: Unicode roundtrip, salt/IV randomization, wrong passphrase, ciphertext tamper, invalid KDF/IV and size/passphrase guards: pass.
+## Executed
+- Baseline local Git blob matched remote. Node --check inline script and sw.js; sync-embedded.py --check: pass.
+- Seven previous Chromium suites re-run on final HTML: V1.8.2–V1.8.6 guided timer, equipment, recovery and backup; V1.8.9 calendar/sports/CSV; V2.0 Coach; V2.5 profile/generator/conditioning; V2.7 UI, undo, backup and restore; V2.9 flexible multiweek/conditioning; V3.0 lifecycle/weekly review. All pass. Synthetic baseline files match exact Git blob IDs; portable tests/regression scripts executed with AL_FIXTURES pointing to those files. One fixture-path conversion bug fixed and its suite re-run. No user training data used.
+- tests/hardening-browser.py: Chromium 320px, set_content, mock localStorage, synthetic payload: escaped custom target in Guided mode, reduced-motion final frame, aria-pressed and labels, storage failure feedback and retry, insecure-context checkpoint rejection, 14 modules without horizontal overflow, simulated storage event conflict, running timer cap 3600 seconds, startup/Analytics with 500 synthetic snapshots, 60 finite distinct pose pairs (26 coordinates), 38 visual comparisons and 22 written corrections: pass. Structural visual check, not joint-motion accuracy or full accessibility audit.
+- tests/local-first.test.cjs: simulated IndexedDB transaction completion, two-generation checkpoint, duplicate suppression, abort/quota and conflict rollback, record rejection, connection close; simulated service worker install/activate, scoped cleanup, network-first, offline fallback, 404 not cached, URL/method allowlist, missing cache 503, invalid install rejection: pass. No real IndexedDB, Cache API or service worker lifecycle test.
+- tests/backup-crypto.test.cjs: real Node Web Crypto, Unicode roundtrip, random salt/IV, wrong passphrase, tamper, KDF/IV validation and size/length guards: pass.
+- Hosted localhost navigation attempted normally; Chromium returned ERR_BLOCKED_BY_ADMINISTRATOR. No bypass attempted. Real storage, offline reload and secure-context browser crypto remain pending.
 
-## Limitations / pending
-Physical phone/hosted HTTPS acceptance, real browser storage and concurrency/quota, browser encrypted backup end-to-end, all lifecycle edge cases (including actuals revised after close, duplicate snapshots, alternate date boundaries, missing drafts), independent security/accessibility/visual and conditioning review. No full exercise-level baseline for legacy or new blocks, no cross-week reschedule, no block delete, no automatic load progression, no deduplication of session counts. Next-block heuristic is not clinical or validated coaching. Closing a block does not globally lock editing in previous modules. Audit is local, not tamper-evident. No offline guarantee.
+## Reproduce
+From a full Git checkout (not a shallow clone):
+```
+python3 scripts/sync-embedded.py --check
+node tests/backup-crypto.test.cjs
+node tests/local-first.test.cjs
+python3 tests/hardening-browser.py
+for test in tests/regression/*.py; do
+  [ "$test" = tests/regression/fixtures.py ] || python3 "$test" || exit 1
+done
+```
+Browser tests require Python Playwright and a local Chromium executable (CHROMIUM_PATH, defaults to /usr/bin/chromium). These are development tools, not runtime dependencies. Test suites use synthetic fixtures and mock localStorage. The baseline Git history is the default fixture source; AL_FIXTURES is an optional verified development fixture directory.
 
-## Mobile acceptance
-Backup existing data; refresh 3.0.0; verify previous history and blocks. More > Program: create goal, inspect Weekly review and baseline provenance, preview a future block; apply only if desired. On a disposable missed slot test skip/reopen and rescheduling within same week (do not modify real history to test). Check Today agenda, Coach reasons, report and JSON backup. Verify existing app install, close/reopen, real persistence, and encrypted backup validation without restoring over real data. Never share backup/passphrase publicly.
+## Residual risk / pending
+Actual installed Android/iOS and HTTPS acceptance; real IndexedDB transactions, quota, eviction and service-worker install/update/offline/unregister; true concurrent tabs; benchmark on phone and high-volume data; full accessibility review, manual content and biomechanical review of 60 movements; 22 individual visual form comparisons still text-only; independent security audit. Checkpoint is explicit, not authoritative migration or automatic recovery. localStorage compare-before-write is non-atomic. Both stores are plaintext, origin-scoped, may be erased together, not a substitute for encrypted external backup. Offline is optional experimental HTML shell only; no background sync, no cached personal data and no guarantee of offline availability. Network failures may serve an older cached version; check version and do not train in stale versions when updating. See AUDIT.md.
+
+## Physical-device acceptance before trusting the experimental features
+Export private JSON/encrypted backup before refresh. Verify V3.3 data and routines. More > History > Local-first recovery: save checkpoint, make a harmless test change, save again, download latest/previous and validate in existing restore preview without applying. Enable offline only if desired; check worker status, close/reopen, test airplane mode/reload, restore connectivity and verify version. Disable offline if update issues occur; close all app tabs and reopen online. Verify actual data across termination and failed/incorrect passphrase on encrypted backup. Do not clear site data merely to test offline. Test animation and guided input with representative exercises; stop if pain or discomfort.
