@@ -1,0 +1,13 @@
+// V2.7 encrypted backup envelope. No network, no key persistence.
+const backupCrypto27=(()=>{
+ const MAGIC='athletic-lab-encrypted-backup', ITER=600000, MAX=5000000, MAX_ENVELOPE=7000000;
+ const enc=new TextEncoder(), dec=new TextDecoder('utf-8',{fatal:true}), aad=enc.encode(MAGIC+':1:PBKDF2-SHA256:600000:AES-256-GCM');
+ const cryptoApi=()=>{if(!globalThis.crypto?.subtle||!globalThis.crypto.getRandomValues)throw Error('Web Crypto tidak tersedia. Gunakan browser HTTPS yang mendukung.');return globalThis.crypto};
+ const to64=b=>{let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s)};
+ const from64=(s,max)=>{if(typeof s!=='string'||s.length>Math.ceil(max/3)*4||s.length%4!==0||!/^[A-Za-z0-9+/]*={0,2}$/.test(s))throw Error('Format backup terenkripsi tidak valid.');const a=Uint8Array.from(atob(s),c=>c.charCodeAt(0));if(a.length>max||to64(a)!==s)throw Error('Format backup terenkripsi tidak valid.');return a};
+ const passOK=p=>typeof p==='string'&&p.length>=12&&p.length<=256;
+ async function key(p,salt){if(!passOK(p))throw Error('Passphrase harus 12–256 karakter.');const c=cryptoApi(),material=await c.subtle.importKey('raw',enc.encode(p),'PBKDF2',false,['deriveKey']);return c.subtle.deriveKey({name:'PBKDF2',salt,iterations:ITER,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+ async function encrypt(raw,p){const c=cryptoApi(),bytes=enc.encode(raw);if(bytes.length>MAX)throw Error('Backup terlalu besar (maksimal 5 MB).');const salt=c.getRandomValues(new Uint8Array(16)),iv=c.getRandomValues(new Uint8Array(12)),k=await key(p,salt);const cipher=new Uint8Array(await c.subtle.encrypt({name:'AES-GCM',iv,additionalData:aad,tagLength:128},k,bytes));return JSON.stringify({format:MAGIC,version:1,kdf:'PBKDF2-SHA256',iterations:ITER,cipher:'AES-256-GCM',salt:to64(salt),iv:to64(iv),data:to64(cipher)})}
+ async function decrypt(raw,p){if(typeof raw!=='string'||raw.length>MAX_ENVELOPE)throw Error('File backup terlalu besar.');let x;try{x=JSON.parse(raw)}catch{throw Error('Format backup terenkripsi tidak valid.')};if(!x||x.format!==MAGIC||x.version!==1||x.kdf!=='PBKDF2-SHA256'||x.iterations!==ITER||x.cipher!=='AES-256-GCM'||Object.keys(x).length!==8)throw Error('Format/versi backup terenkripsi tidak didukung.');const salt=from64(x.salt,16),iv=from64(x.iv,12),data=from64(x.data,MAX+16);if(salt.length!==16||iv.length!==12||data.length<16)throw Error('Format backup terenkripsi tidak valid.');const c=cryptoApi(),k=await key(p,salt);try{return dec.decode(await c.subtle.decrypt({name:'AES-GCM',iv,additionalData:aad,tagLength:128},k,data))}catch{throw Error('Passphrase salah atau file backup rusak.')}}
+ return {encrypt,decrypt,MAX,MAX_ENVELOPE};
+})();

@@ -1,20 +1,17 @@
-# QA — v2.5.0
-Baseline 37b02ebc24050c7462023c40fa1ef46e1ea340a0; tested index.html blob 64a4ce68fbfd6a71535783c0d9f562d80f27b346.
+# QA — v2.7.0
+Baseline fc893a33504fb4065f39ea1f1a1f2964ee3959cc; tested index.html Git blob 5cf7b07fa0195191afae3a48525e137d4cd6820f.
 
 ## Executed
-- Baseline local Git blob matches prior remote; prior Pages deployment success verified.
-- Node --check final inline script: pass.
-- Chromium 390x844 with mock localStorage, synthetic V2.0 data: migration/history retained, missing adult profile prevents preview, two-day profile and inventory produce Mon/Fri preview, approval required, application creates dated blank actuals without changing history or Wednesday; used draft blocks entire apply: pass.
-- Conditioning sport template save, existing draft actuals retained; 3-exposure identical-performance review (5 kg, 36 reps, three dates): pass.
-- Profile JSON export/import and reload, exclusion of Row produces incomplete candidate with no apply; all 13 modules, viewport width, no uncaught page errors: pass.
-- Library shows 60 visual guides; Side Plank Form/Animation controls exercised: pass. Instrumented in-memory copy inspected mainIds/pose arrays: 60 distinct start/end frame pairs of 26 numeric coordinates; 37 form comparisons, 23 written correction. This is a structural check, NOT visual/biomechanical validation of all movements.
-- Prior Coach suite on final HTML: progression and recovery gates, approved reduction and audit, repeat protection, pain/used/date/phase guards, simulated storage conflict: pass.
-- Calendar/sport/analytics suite re-run with expected library count updated 29 -> 60: phase/template/used-draft protections, sports planned exclusion, analytics, visual guide, backup/import/reload, CSV formula protection: pass.
-- Older guided workout suite: migration, timer resume, equipment, library filter/add, readiness, inventory overload, backup/import and conflict guard: pass. Actual HTTPS navigation blocked; fallback mock used.
-- Remote blob must match tested hash before branch update.
+- V2.5 Pages deployment success verified; baseline source Git hash matched.
+- Node --check inline script; sync-embedded.py --check; manifest install identity and 180/192/512 PNG dimensions: pass.
+- Chromium 390×844 set_content with mock localStorage: V2.5 migration/history/equipment, Today, three themes, theme persistence, backup reminder confirmation, history undo preserving later changes, plaintext file preview/approval/restore, invalid theme rejection, legacy paste import, all 14 modules/no horizontal overflow, simulated conflicting restore blocked, no uncaught page errors: pass.
+- Chromium 320×720 mock: sport/template undo, corrupt initial raw preservation and explicit additional recovery approval, unsupported insecure-context crypto fails closed and clears passphrase, unexpected inline script blocked by CSP, all 14 modules/no horizontal overflow, no uncaught page errors: pass.
+- Native Node Web Crypto: Unicode roundtrip, unique salt/IV on repeated export, wrong passphrase rejection, tampered ciphertext rejection, invalid KDF/IV, short passphrase and size guard: pass. Reproducible tests/backup-crypto.test.cjs.
+- Prior V2.5, V2.0, V1.8.9 and V1.8.6 browser suites re-run with navigation/version assertions adapted: profile/generator, active draft guard, conditioning, trend, visual controls, Coach progression and approval/audit, calendar/templates, sport AU/planned exclusion, advanced analytics, CSV guard, V1.8.2 migration, guided timer resume, equipment, library, readiness, backup/import and simulated conflict: pass.
+- Fixed earlier capture event handler bypassing undo for sports/templates; focused and regression suites rerun.
 
 ## Pending
-Physical phone acceptance, actual persistence and concurrent tabs, installed update lifecycle, exhaustive generator combinations (3-day, timing/date/phase edge cases, conflict race, stale preview, low inventory), professional exercise and sport program review, all animation/form visual inspection, accessibility audit, undo and encrypted backup. No claim of validated physiology or medical readiness. 23 visual form comparisons remain text-only. V2.3 templates are conditioning candidates, not complete sport programs. V2.5 descriptive same-performance flags cannot determine fatigue or stagnation causes.
+Actual installed/hosted Android acceptance and browser Web Crypto end-to-end (HTTPS navigation blocked by environment; mock browser origin has no subtle crypto), persistence across device/browser restart, actual concurrent tabs/quota stress, full accessibility audit/screen reader, professional visual and training review, background timer and wake lock. CSP meta tested locally, no external security audit. Backup encryption not active-data encryption. No clinical or production claims. Core remains a monolithic inline script outside new modular sections. No offline cache.
 
-## Mobile acceptance
-Back up JSON. Refresh to 2.5.0 and inspect previous history, calendar and Coach audit. Configure Equipment/Profile; use a future week and generate a preview; do not overwrite needed routines. Review estimated duration, equipment, exclusions and slot dates. Test Conditioning template and Analytics. Check exercise visual guidance against a qualified source. Close/reopen and verify persistence. Do not use flags as a substitute for medical assessment.
+## Phone acceptance
+Export old JSON before update. Refresh 2.7.0; verify history/equipment/routine. Try Today and More, theme choices, guided workout. Test undo with disposable synthetic record. Export encrypted backup with unique strong passphrase, save file, confirm saved; validate it (no restore required just to test). Try wrong passphrase and verify existing data remains. Keep known-good old backup; restore only if intended. Close/reopen and verify data. Do not share passphrase or backup publicly.
