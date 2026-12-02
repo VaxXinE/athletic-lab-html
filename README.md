@@ -1,23 +1,20 @@
-# Athletic Lab — HTML Edition v1.8.1
+# Athletic Lab — Installable HTML Edition v1.8.2
 
-Standalone workout tracker, separate from the native Athletic Lab project. No build step, server-side database, external JavaScript dependencies, service worker, or PWA installation required.
+Standalone workout tracker, separate from the native Athletic Lab project. No build step, server-side database, external JavaScript dependencies, or service worker. Manifest-based installation is supported by compatible browsers over HTTPS; no offline guarantee.
 
 ## Features
 Training tracker, warm-up and cool-down, schematic exercise animations, muscle maps and form checks, routine customization, analytics, progressive overload assistant, personal records, training history, JSON backup and restore.
 
 ## Run locally
-Open index.html in a modern browser, or run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository and visit http://localhost:8000/. Browser restrictions may affect local file storage.
+Open index.html in a modern browser, or run `python3 -m http.server 8000 --bind 127.0.0.1` and visit http://localhost:8000/. Local file storage and installation depend on browser restrictions.
 
-## GitHub Pages and mobile shortcut
-1. Open repository Settings > Pages.
-2. Under Build and deployment, choose Deploy from a branch, main, / (root), and Save.
-3. After Pages confirms publication, open the URL displayed in Settings. Expected URL: https://vaxxine.github.io/athletic-lab-html/
-4. Android Chrome: menu > Add to Home screen > Create shortcut (labels vary). iPhone Safari: Share > Add to Home Screen; use the normal shortcut option if offered.
+## GitHub Pages and installation
+Publish main / (root) through Settings > Pages. Open https://vaxxine.github.io/athletic-lab-html/ in Chrome on Android, reload after deployment, then menu > Add to Home screen > Install. On iOS Safari, Share > Add to Home Screen, enable Open as Web App if available. Standalone display is requested by the manifest; actual install eligibility depends on browser/device. If unavailable, Create shortcut remains an option.
 
-SVG favicon and 180px Apple touch icon are included; actual launcher appearance depends on the browser and OS. Offline reload is not guaranteed.
+The manifest uses relative id, start_url and scope, display standalone, and PNG icons 192 and 512 px; existing favicon and Apple touch icon remain. No service worker or caching policy is added. Internet access is required for reliable reload.
 
 ## Privacy and backup
-Public source intentionally excludes private historical training records. Training data is stored in browser localStorage, not transmitted to a backend; it is not application-encrypted. Export JSON before switching browser, origin, device, or clearing site data. Import JSON through History. Backup files contain private plaintext data; do not commit them. The source is public, and no authentication or cloud synchronization is provided.
+Public source excludes private historical training records. Data remains in localStorage under the unchanged key `athletic-lab-v18-local-1`, schema version 1. Export JSON before updating, switching browser/origin/device, installing, or clearing data; import via History if needed. Backups contain private plaintext data; do not commit them. No application-level encryption, authentication or cloud sync.
 
 ## Verification and limitations
-The original v1.8.1 HTML was adapted by removing the embedded historical reference and adding shortcut metadata/icons. JavaScript syntax and targeted privacy pattern checks were performed on the adapted source. Hosted runtime, storage persistence, mobile shortcut appearance and mobile acceptance testing remain unverified. Exercise visuals are schematic, not professional biomechanical validation. This is a nonproduction personal prototype, not a medical or coaching service.
+The local v1.8.1 baseline was matched to its Git blob SHA. The only HTML changes are three version label replacements and the manifest link; application logic remains identical. Node syntax check, manifest structure and PNG dimension checks passed. Chromium 390px viewport: synthetic v1.8.1 set logging and session snapshot, reload into v1.8.2 using a mocked localStorage contract, and Train/Analytics/Routine/History navigation passed with no uncaught page errors. HTTPS navigation was blocked by the test environment; real storage persistence, browser installability, hosted runtime, and actual mobile standalone launch remain unverified. Exercise visuals are schematic, not professional biomechanical validation.
