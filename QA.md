@@ -1,31 +1,22 @@
-# QA record — v1.8.6
-
-Baseline: 7c0ce4e15d6829997018a5866d7de86a092d9d3a. Tested index.html Git blob: f2a3f5e70a833aff8eccfb1f3d53e14316ad6880.
+# QA — v1.8.9
+Baseline e83d0b6bee59d1a7dd568b86b5e777d6d8dcc1c6. Tested HTML Git blob c013492cf742a1258412dfc8e1fdd90cc43fe03e.
 
 ## Executed
-- Node --check of the extracted inline JavaScript: pass.
-- Chromium, viewport 390×844, HTML set_content and mock localStorage (HTTPS navigation blocked by test environment):
-  - Create v1.8.2 synthetic set and snapshot, load v1.8.6 with old storage, confirm history retained: pass.
-  - Guided completion and auto-rest, reload content with saved state, resume next set and timer: pass.
-  - Fixed dumbbell/kettlebell and plate inventory save, one/two-handle combinations displayed: pass.
-  - 60 exercise catalog, search Side Plank, add to routine with timed unilateral target: pass.
-  - Daily check-in with pain/low sleep, progression blocked: pass.
-  - Inventory increment for 5 kg kettlebell to 6 kg populates overload input without applying a change: pass.
-  - JSON export contains history, inventory and check-in; import via confirmation: pass.
-  - External storage modification simulated, write blocked and external value unchanged: pass.
-  - History viewport width check, no uncaught page errors in exercised flow: pass.
+- Node --check inline script: pass.
+- Chromium 390×844, set_content and mocked localStorage: migrate synthetic v1.8.6 snapshot, equipment/run state unchanged; save anchor/phase; template excludes actual data; block template on used draft; open new planned Wednesday with Deload and correct date; apply template after confirmation to blank draft: pass.
+- Sport completed 60 min × RPE 8 = 480 AU, planned Padel excluded, recent sport flag in Train and overload guard, week filter, primary muscle exposure and 5 kg × 12 = 60 kg×rep for recorded set: pass.
+- Wall Push-up form images and animation control: pass (UI only).
+- JSON export/import and reload preserve schedule/sport/history, no uncaught errors, viewport width: pass.
+- Sport CSV download excludes planned entries and prefixes formula-like note with apostrophe: pass.
+- Re-ran v1.8.6 regression against v1.8.9 from synthetic v1.8.2 data: old history, guided next set, timer recovery, equipment and inventory overload integration, library Side Plank addition, readiness flags, backup/import, cross-tab write guard, mobile width: pass.
+- Fixed mutable analytics accumulator bug discovered during initial integration test, reran all above.
 
 ## Pending
-Physical phone acceptance, actual localStorage across browser termination, audio and vibration permissions, screen wake lock and installed standalone lifecycle, full all-exercise content review, automated exhaustive regression and real concurrency test. No offline cache added. The new 40 entries have technique text and muscle map but no movement-specific animation/form comparison; existing visual guides remain. Timers and alerts are best-effort in foreground, not guaranteed while locked.
+Actual HTTPS navigation blocked in Chromium environment. Real device install/update/persistence, sound/vibration, wake lock, calendar/template edge cases not exercised, exhaustive backup validation, actual concurrency, comprehensive accessibility and content review. Individual visual enrichment remains 31 text-only guides and one additional written-only form comparison. Existing visual guides are schematic. No adaptive engine or automatic prescription added.
 
-## References
-- https://developer.mozilla.org/en-US/docs/Web/API/Screen_Wake_Lock_API
-- https://www.acefitness.org/resources/everyone/exercise-library/
-- https://pubmed.ncbi.nlm.nih.gov/41843416/
-
-## Phone acceptance checklist
-1. Export old JSON; refresh app and verify version 1.8.6 and prior history.
-2. Open Train, enable Guided mode, log one actual set and confirm timer; switch away and return. Reopen app and check next set.
-3. Fill actual inventory and inspect balanced configurations; do not exceed mechanical limits. In Analytics test the inventory action after saved comparable training.
-4. Search a new exercise, review instructions, add optional exercise only if desired.
-5. Save readiness check-in and verify flags in Train/Analytics. Export JSON and store privately.
+## Mobile acceptance
+1. Export JSON before update, verify history and equipment after refresh.
+2. Calendar: set actual Monday of week 1, check planned vs logged dates, save a phase, use template on unused draft only.
+3. Sports: add/edit planned and completed records; inspect calendar and recovery flag.
+4. Analytics: compare separate workout/sport metrics; export CSV and backup JSON.
+5. Verify guided mode, timer, installed standalone launch and storage after closing.
