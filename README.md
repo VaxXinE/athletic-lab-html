@@ -1,4 +1,4 @@
-# Athletic Lab — Graphite & Volt Edition v2.7.0
+# Athletic Lab — Graphite & Volt Edition v2.9.0
 
 Local-only personal training prototype. Separate from official native Athletic Lab. Static HTML/CSS/JS, localStorage, GitHub Pages. No backend, paid service, runtime dependency, service worker or AI API. For healthy adults; not clinical or professional coaching advice.
 
@@ -19,6 +19,21 @@ All 13 previous modules retained: guided workout/timer/session recovery, equipme
 After Pages publishes main, refresh https://vaxxine.github.io/athletic-lab-html/ or existing installed app. Back up JSON before updating. Today > appearance for theme and reminder. More > History > Encrypted backup & restore. For restore, choose file, enter passphrase if encrypted, validate, review count preview and approve. Keep both old and new backup copies privately. Same storage key athletic-lab-v18-local-1 and schema version 1 with optional extra.ui. Old backups accepted; downgrade may discard newer extensions. No offline guarantee. Avoid simultaneous tabs.
 
 ## Maintenance
-New sections are canonical in src/theme.css, src/backup-crypto.js and src/extension.js; existing core remains embedded. Run python3 scripts/sync-embedded.py after edits to synchronize sections and recompute CSP hash, or --check to verify. GitHub Pages serves committed standalone index.html; no build required at runtime. Run node tests/backup-crypto.test.cjs for crypto roundtrip/negative tests. Do not hand-edit generated sections. See QA.md for executed checks and pending gates.
+New sections are canonical in src/theme.css, src/backup-crypto.js src/extension.js and src/planner.js; existing core remains embedded. Run python3 scripts/sync-embedded.py after edits to synchronize sections and recompute CSP hash, or --check to verify. GitHub Pages serves committed standalone index.html; no build required at runtime. Run node tests/backup-crypto.test.cjs for crypto roundtrip/negative tests. Do not hand-edit generated sections. See QA.md for executed checks and pending gates.
 
 References: https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/deriveKey ; https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/encrypt ; https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html . These inform primitive selection/work factor, not certification of this backup format.
+
+
+## V2.8 Advanced Training Planning
+- Program > Multiweek planner: choose 2–8 full future weeks (max 52 saved weeks), 2 or 3 nonconsecutive weekdays, including across the weekly boundary; choose initial phase and optional final Deload. Adaptation advances to Foundation as a planning label, not an automatic intensity increase. Uses the existing generator with per-week phase, equipment, profile and time budget; all actual load/reps remain empty. Optional one weekly sport entry is Planned and has no actual RPE. Existing sport on chosen planned sport date blocks duplication; overlap with resistance dates is warned.
+- Preview includes dates, slots, planned sets, estimates and existing empty draft replacement; explicit checkbox and revalidation of state/form before all-or-nothing commit through existing commit27. Any historical snapshot or used/started draft in the target weeks prevents applying the block. Existing block weeks cannot overlap. No automatic load prescription, volume escalation, deletion of skipped slots, or rewriting history.
+- Stable A/B/C identities remain; per-week permutation of weekdays maps dates to slots. Calendar and Train day selector use actual mapped order. Two-day plan selects A/C, B remains accessible but marked outside plan (B*); Coach holds automatic progression/reduction for that slot. Legacy week generator cannot apply in a block week. Sport analytics week interval still starts at Monday, not the date of slot A. History labels derive from actual recorded date.
+- Anchor cannot be changed while an applied block exists. Block mapping cannot yet be deleted/rescheduled; edit routine manually and review actual dates/phase. Existing unused nonselected drafts are not overwritten. Calendar phase edits still require matching draft phase for Coach; review dates at all block boundaries. Planner spacing is a conservative scheduling policy, not validated recovery prescription.
+
+## V2.9 Athletic Conditioning (bounded foundation)
+- Conditioning > Athletic conditioning planner: Speed, Agility, Power, Endurance, Mobility with sport-priority references for seven existing categories; conservative technique/orientation guidance. User selects date/domain/time budget (5–60 minutes), previews and approves. Records as Other / Planned with note containing sport and domain, not a match or actual training load. Sports edit is used to record actual duration and session-RPE after completion. Existing conditioning resistance templates remain.
+- Reject past date, invalid data, duplicate same-day domain/sport entry, missing adult profile and pain flag; today's plan also requires check-in without existing recovery or heavy-sport flags. Warn about same-day activities. No maximal sprint, plyometric, high-impact dosage, medical clearance, agility test protocol, or complete professionally validated sport program.
+- Backup extension extra.blocks is optional, validated on import. Storage key and schema version remain unchanged. New backup imported into old release may lose mapping and produce misleading calendar dates; do not downgrade without preserving a known-good backup.
+- Reference for general resistance-training principles: https://pubmed.ncbi.nlm.nih.gov/41843416/ . Planner phase and scheduling heuristics are product choices, not validated ACSM prescriptions.
+
+See QA.md for V2.9 test evidence and outstanding work.
