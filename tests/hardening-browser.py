@@ -22,13 +22,13 @@ with sync_playwright() as w:
   if not a.count():click('[data-act="navMore"]')
   a.click()
  def data():return json.loads(p.evaluate('(k)=>localStorage.getItem(k)',KEY))
- assert '3.3.6' in p.locator('.hero').inner_text()
+ assert '3.3.7' in p.locator('.hero').inner_text()
  nav('Train');click('[data-stage="1"]');p.locator('[data-smart]').check();
  # Imported/custom target must be inert in Guided mode.
  raw=data();raw['drafts']['1-0']['items'][0]['t']='<img src=x id=target-injection>'
  p.close();p=openpage(raw=json.dumps(raw));nav('Train');click('[data-stage="1"]');p.locator('[data-smart]').check();assert not p.locator('#target-injection').count();assert '<img src=x id=target-injection>' in p.locator('#view').inner_text();print('custom target escaped in guided mode')
  # Reduced motion avoids a requestAnimationFrame loop; slider remains accessible.
- p.locator('details[data-guide]').first.locator('summary').click();click('[data-act="play"]');assert p.locator('[data-scrub]').first.input_value()=='100';assert 'Reduced motion' in p.locator('#status').inner_text();click('[data-mode="form"]');assert p.locator('[data-mode="form"]').first.get_attribute('aria-pressed')=='true';assert 'Form check · self-review' in p.locator('#view').inner_text();print('reduced motion, form review and pressed state')
+ p.locator('details[data-guide]').first.locator(':scope > summary').click();click('[data-act="play"]');assert p.locator('[data-scrub]').first.input_value()=='100';assert 'Reduced motion' in p.locator('#status').inner_text();click('[data-mode="form"]');assert p.locator('[data-mode="form"]').first.get_attribute('aria-pressed')=='true';assert 'Form check · self-review' in p.locator('#view').inner_text();print('reduced motion, form review and pressed state')
  # Timer near upper limit, input and failure status.
  p.locator('[data-k="kg"]').first.fill('5');p.locator('[data-k="a"]').first.fill('12');p.locator('[data-k="rir"]').first.fill('3');click('[data-act="completeSmart"]');p.evaluate('window.failWrite=true');click('[data-act="save"]');assert 'hanya di memori' in p.locator('#status').inner_text();assert not data()['history'];p.evaluate('window.failWrite=false');click('[data-act="save"]');assert len(data()['history'])==1;print('quota failure does not falsely report persisted snapshot; retry')
  nav('History');click('[data-act="checkpoint33"]');p.wait_for_function('document.querySelector("#status").textContent.includes("Operasi lokal gagal")');assert 'IndexedDB' in p.locator('#status').inner_text();print('checkpoint fails closed on insecure context')

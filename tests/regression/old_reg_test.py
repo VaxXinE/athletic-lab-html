@@ -21,7 +21,7 @@ with sync_playwright() as w:
  from datetime import date,timedelta
  for ix,days in enumerate([7,14]):
   h=json.loads(json.dumps(s));h.update(id='synthetic-'+str(ix),date=(date.fromisoformat(today)-timedelta(days=days)).isoformat(),phase='Foundation');h['items'][0]['sets']=[dict(kg='5',a='12',rir='3',done=True) for _ in range(3)];before['history'].append(h)
- before['drafts']['1-0']['phase']='Foundation';before['extra']['equipment']['kb']=[5,5.5];page.evaluate('(x)=>localStorage.setItem(x.k,x.v)',{'k':K,'v':json.dumps(before)});page.set_content(new);txt('.hero','3.3.6');assert data()['history']==before['history'];assert data()['extra']['schedule']==before['extra']['schedule'];print('migration from 1.8.9',flush=True)
+ before['drafts']['1-0']['phase']='Foundation';before['extra']['equipment']['kb']=[5,5.5];page.evaluate('(x)=>localStorage.setItem(x.k,x.v)',{'k':K,'v':json.dumps(before)});page.set_content(new);txt('.hero','3.3.7');assert data()['history']==before['history'];assert data()['extra']['schedule']==before['extra']['schedule'];print('migration from 1.8.9',flush=True)
  nav('Coach');txt('#view','Lengkapi check-in');assert page.locator('[data-act="coachApply"]').count()==0
  nav('Recovery');fill('#sleep','7');pick('#energy','4');pick('#sore','1');pick('#stress','1');click('[data-act="saveReadiness"]');nav('Coach');txt('#view','Pertahankan rencana');check('[data-coach-confirm]');txt('#view','Pertimbangkan naik beban');txt('#view','5.5 kg/unit');assert data()['drafts']['1-0']['items'][0]['sets'][0]['kg']=='';print('inventory-based progression, no actual writes',flush=True)
  # Sport flag produces a preview, requires approval, one application only.

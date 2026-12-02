@@ -26,19 +26,19 @@ with sync_playwright() as w:
    cards=p.locator('details[data-guide]');check(cards,seen)
    for el in cards.all():media[el.get_attribute('data-guide')]=el.locator('.q34-ref').get_attribute('data-media-kind')
    # Open one guide per page and exercise all visualization modes.
-   el=cards.first;el.locator('summary').click();assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,n)
+   el=cards.first;el.locator(':scope > summary').click();assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,n)
    el.locator('[data-act="play"]').click();assert el.locator('[data-scrub]').input_value()=='100'
    el.locator('[data-mode="map"]').click();assert 'Otot utama' in el.locator('[data-visual]').inner_text()
-   el.locator('[data-mode="form"]').click();assert 'Form check · self-review' in el.locator('[data-visual]').inner_text();el.locator('summary').click()
+   el.locator('[data-mode="form"]').click();assert 'Form check · self-review' in el.locator('[data-visual]').inner_text();el.locator(':scope > summary').click()
    if n<4:click('[data-act="libNext"]')
   assert len(seen)==60,len(seen); assert len(media)==60
   nav('Train');click('[data-stage="0"]');warm=set();check(p.locator('details[data-guide]'),warm);assert len(warm)==6,warm
   assert 'Light Practice Sets' in p.locator('#view').inner_text() and 'jangan anggap ini working set' in p.locator('#view').inner_text()
   click('[data-stage="2"]');cool=set();check(p.locator('details[data-guide]'),cool);assert len(cool)==5,cool
   assert len(seen|warm|cool)==70
-  click('[data-stage="1"]');p.locator('[data-smart]').check();assert p.locator('.q34-mini').count()==1;assert 'Tumit' in p.locator('.q34-mini').inner_text();el=p.locator('details[data-guide="squat"]');el.locator('summary').click()
+  click('[data-stage="1"]');p.locator('[data-smart]').check();assert p.locator('.q34-mini').count()==1;assert 'Tumit' in p.locator('.q34-mini').inner_text();el=p.locator('details[data-guide="squat"]');el.locator(':scope > summary').click()
   if width==390 and os.getenv('AL_VISUAL_SCREENSHOTS'):
-   p.locator('#nav').evaluate("e=>e.style.visibility='hidden'");el.locator('.quick34').screenshot(path=str(Path(os.environ['AL_VISUAL_SCREENSHOTS'])/'goblet-final.png'));el.locator('[data-mode="form"]').click();el.locator('[data-visual]').screenshot(path=str(Path(os.environ['AL_VISUAL_SCREENSHOTS'])/'form-final.png'));p.locator('#nav').evaluate("e=>e.style.visibility=''")
+   p.locator('#nav').evaluate("e=>e.style.visibility='hidden'");el.locator('.guide337-more > summary').click();el.locator('.quick34').screenshot(path=str(Path(os.environ['AL_VISUAL_SCREENSHOTS'])/'goblet-final.png'));el.locator('[data-mode="form"]').click();el.locator('[data-visual]').screenshot(path=str(Path(os.environ['AL_VISUAL_SCREENSHOTS'])/'form-final.png'));p.locator('#nav').evaluate("e=>e.style.visibility=''")
   p.locator('[data-k="kg"]').first.fill('5');p.locator('[data-k="a"]').first.fill('12');p.locator('[data-k="rir"]').first.fill('3');click('[data-act="completeSmart"]');click('[data-act="save"]');state=json.loads(p.evaluate('(k)=>localStorage.getItem(k)',KEY));assert len(state['history'])==1;assert state['history'][0]['items'][0]['sets'][0]['done'];assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
   print(f'{width}px: {len(seen)} main + {len((warm|cool)-seen)} warm/cool/practice guides; unique {len(seen|warm|cool)}; video link {sum(v in ("video","video-guide") for v in media.values())}; direct/group {sum(v!="catalog" for v in media.values())}; guided logging passed')
   p.close()

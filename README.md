@@ -1,8 +1,12 @@
-# Athletic Lab — Personal Athletic Operating System v3.3.6
+# Athletic Lab — Personal Athletic Operating System v3.3.7
 
 Local-only personal training prototype. Separate from official native Athletic Lab. Static HTML/CSS/JS, localStorage, GitHub Pages. No backend, paid service, external runtime dependency or AI API. V3.3 adds an opt-in experimental service worker for the public HTML shell only. For healthy adults; not clinical or professional coaching advice.
 
-## V3.3.6 — Animation Motion Renderer (current)
+## V3.3.7 — Animation-first guide (current)
+
+Open Teknik & Instruksi to reach the demonstration immediately. Animation, Muscle map and Form check tabs are first; play, speed and scrub remain available. Full static diagrams, steps, breathing, cautions and references are preserved below under the collapsed Langkah, napas & referensi disclosure. All 70 distinct guides share this layout, including warm-up/cool-down, Library and Guided Mode. No automatic playback, training policy, animation renderer, storage schema, install identity or manifest changes. Chromium 320/390px compact-guide, motion, visual-coaching and hardening tests passed, plus all seven historical browser regression suites. See QA.md for precise evidence and limitations. Actual device screen fit depends on zoom, viewport and scroll position. Reproduce with `python3 tests/compact-guide.py`.
+
+## V3.3.6 — Animation Motion Renderer (historical)
 
 All 70 exercise animations (60 main, 10 warm/cool; practice reuses its exercise) now render with a shared articulated 2D figure in `src/motion.js`: differentiated limbs, head/profile, clothing, shoes, equipment/support, fixed framing, movement phase and focus cue. Ten exercises use complete continuous cycles, including marching, walking/carries, arm circles and alternating exercises. Remaining 60 retain existing endpoints with new rendering, selected arc interpolation and press/calf endpoint corrections. Static guide, Form Check and muscle map panels remain as in the prior version. Educational schematic, not motion capture, human video, or professional biomechanical validation; review the exact variation and instruction. No training policy, storage or install changes. The isolated /preview/ remains the old pilot comparison. Test `python3 tests/motion-browser.py` with Playwright; see QA.md for exact scope, 70 × 25 samples at two viewports and remaining acceptance. Rebuild with `python3 scripts/sync-embedded.py`.
 

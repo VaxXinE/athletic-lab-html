@@ -22,15 +22,15 @@ with sync_playwright() as w:
   def nav(t):
    if not page.locator(f'#nav [data-tab="{t}"]').count():click('[data-act="navMore"]')
    click(f'#nav [data-tab="{t}"]')
-  nav('Train');click('[data-stage="0"]');el=page.locator('details[data-guide="march"]');el.locator('summary').click()
+  nav('Train');click('[data-stage="0"]');el=page.locator('details[data-guide="march"]');el.locator(':scope > summary').click()
   before=el.locator('[data-frame]').inner_html();el.locator('[data-act="play"]').click();page.wait_for_timeout(600);assert el.locator('[data-frame]').inner_html()!=before;el.locator('[data-act="play"]').click();assert el.locator('[data-act="play"]').inner_text()=='Play animation'
   def scrub(el,n):el.locator('[data-scrub]').evaluate('(e,n)=>{e.value=n;e.dispatchEvent(new Event("input",{bubbles:true}))}',n)
   scrub(el,25);assert 'Langkah 1' in el.locator('[data-motion-phase]').inner_text();first=el.locator('[data-frame]').inner_html();scrub(el,75);assert 'Langkah 2' in el.locator('[data-motion-phase]').inner_text();assert el.locator('[data-frame]').inner_html()!=first
   if width==390 and os.getenv('AL_MOTION_SCREENSHOTS'):
    page.locator('#nav').evaluate("e=>e.style.visibility='hidden'");scrub(el,25);el.locator('.motion336').screenshot(path=str(Path(os.environ['AL_MOTION_SCREENSHOTS'])/'march-new.png'));page.locator('#nav').evaluate("e=>e.style.visibility=''")
   el.locator('[data-mode="map"]').click();assert 'Otot utama' in el.locator('[data-visual]').inner_text();el.locator('[data-mode="form"]').click();assert 'Form check' in el.locator('[data-visual]').inner_text();el.locator('[data-mode="anim"]').click();assert el.locator('svg[data-motion-engine="336"]').count()==1
-  el=page.locator('details[data-guide="circle"]');el.locator('summary').click();scrub(el,25);assert 'Putaran lengan' in el.locator('[data-motion-phase]').inner_text()
-  click('[data-stage="1"]');el=page.locator('details[data-guide="squat"]');el.locator('summary').click();scrub(el,100)
+  el=page.locator('details[data-guide="circle"]');el.locator(':scope > summary').click();scrub(el,25);assert 'Putaran lengan' in el.locator('[data-motion-phase]').inner_text()
+  click('[data-stage="1"]');el=page.locator('details[data-guide="squat"]');el.locator(':scope > summary').click();scrub(el,100)
   if width==390 and os.getenv('AL_MOTION_SCREENSHOTS'):
    page.locator('#nav').evaluate("e=>e.style.visibility='hidden'");el.locator('.motion336').screenshot(path=str(Path(os.environ['AL_MOTION_SCREENSHOTS'])/'squat-new.png'));page.locator('#nav').evaluate("e=>e.style.visibility=''")
   page.emulate_media(reduced_motion='reduce');el.locator('[data-act="play"]').click();assert el.locator('[data-scrub]').input_value()=='100';assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')

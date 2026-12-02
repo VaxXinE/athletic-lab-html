@@ -1,3 +1,22 @@
+# QA — v3.3.7 Animation-first guide
+
+Baseline commit e4a1fc424a1405891f3bd80203395dd71609afbc / index blob 08b257bda9a050ea8d797ac679c1adb9fd284f8f. Tested index blob f430ef065ca56b1689d70d0b8073dcc6664e5eb3.
+
+## Executed
+- All 70 distinct exercise guides share one animation-first layout: tabs, demonstration, play/speed/scrub controls, then the collapsed full guide (Langkah, napas & referensi). No static guide or reference removed. Scoped visual events to the outer exercise details; retained existing animation, map and form check.
+- tests/compact-guide.py: 320 and 390 px Chromium synthetic storage; March animation starts 166/146 px below the opened guide heading, ends at 376/356 px in the test viewport when the guide is aligned to the top (bottom navigation starts at 650/774 px respectively). All 70 guide structures, disclosure reveal/collapse, mode switching and guided save passed. Inspected 390px screenshot. Actual visible position depends on preceding content and viewport.
+- tests/motion-browser.py: 70 x 25 coordinate samples at each of 320/390 px, 10 closed cycles, March alternation, playback, controls and reduced motion passed. tests/visual-coaching.py and tests/hardening-browser.py passed. Node inline syntax and embedded/CSP sync passed.
+- All seven historical browser regression suites exited 0; initial combined run timed out during the final suite, which was rerun separately and passed. Updated release string expectations and scoped selectors for nested disclosures. Existing data schema, storage key, routine, app install identity and manifest unchanged.
+
+## Limits / acceptance
+Layout change only; this does not revise or medically validate movement content. No actual Android/HTTPS/offline/storage test for this release; Chromium harness uses mock localStorage. Refresh online, verify 3.3.7, expand Teknik & Instruksi and check that the animation is first, switch tabs, open/close Langkah, napas & referensi. Preserve private backups. Actual screen fit depends on device, zoom and scroll position. Motion renderer and previous isolated preview unchanged.
+
+## Reproduce
+python3 scripts/sync-embedded.py --check; python3 tests/compact-guide.py; python3 tests/motion-browser.py; python3 tests/visual-coaching.py; python3 tests/hardening-browser.py; each tests/regression/*.py except fixtures.py. Python Playwright/Chromium required for dev only. Full Git history or exact AL_FIXTURES required for historical baselines.
+
+---
+Historical QA below.
+
 # QA — v3.3.6 Motion Renderer
 
 Baseline v3.3.5 commit 4b69ec2e5f974bf9c3e77836f1fb19a7a28393cf / index blob 9ab22315d6fdd8b1d738e76cf46a3d6b3fd38f9e. Final tested index blob 08b257bda9a050ea8d797ac679c1adb9fd284f8f.

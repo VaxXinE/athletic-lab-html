@@ -17,3 +17,9 @@ html{background:#101216;color-scheme:dark}html[data-al-theme="light"]{background
 
 /* V3.3.6 animation panel */
 .motion336{border:1px solid #46505c;border-radius:14px;background:#141c25;color:#ecf2f7;overflow:hidden;padding:8px}.motion336-head{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;justify-content:space-between;font-size:11px;padding:5px 3px;color:#c7f94b}.motion336-head span{color:#dce6ef;font-weight:600}.motion336-stage{background:#141c25!important;border:none!important;padding:0!important;border-radius:8px;overflow:hidden}.motion336-stage svg{display:block;width:100%;height:auto;max-height:320px}.motion336-cue{padding:8px 4px 4px;font-size:13px;font-weight:650;line-height:1.4}.motion336 small{display:block;color:#bdcbd8;font-size:11px;padding:2px 4px 5px}.motion336+ .row button{min-height:44px}
+/* V3.3.7: animation-first disclosure, retain full technique guide */
+#al18 .guide337-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:4px 0 8px}
+#al18 .guide337-tabs button{min-width:0;min-height:44px;padding:6px 3px;font-size:12px;line-height:1.25;white-space:normal}
+#al18 .guide337-more{margin-top:8px;padding-top:4px;border-top:1px solid var(--line)}
+#al18 .guide337-more>summary{min-height:44px;padding:12px 0;font-size:13px}
+#al18 .guide337-more>.quick34{margin:4px 0 0}
