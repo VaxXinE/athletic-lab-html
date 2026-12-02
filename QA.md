@@ -1,22 +1,18 @@
-# QA — v2.9.0
-Baseline a39f89d2c16f25938739a8a99877adb6a7ea74ff; final tested index.html blob a1755c28e95a72b2f706cff38dc60541b0c289ef.
+# QA — v3.0.0
+Baseline 9f720e39b486a0a18c6ff7208fc18aa96bdf4dea; tested final index.html Git blob 8e10a09fb0d94c9bc2d205e42fdfe30e3fb12a5f.
 
-## Executed
-- V2.7 Pages deployment success verified, local baseline Git hash matched.
-- Node --check final inline script and sync-embedded.py --check: pass.
-- Chromium 390x844 using fresh about:blank documents, set_content, mocked localStorage, synthetic data: V2.7 migration preserves historical snapshot; 4-week Tue/Thu/Sat block, explicit approval, future dates, one weekly Planned sport (null RPE), final Deload (one set per exercise), blank actual values and unchanged history: pass.
-- Calendar mapped weekdays and actual dates, Train slot label, Coach future-date guard, overlap block rejection, anchor lock: pass.
-- Two-day block A/C, no B draft creation, stale edited preview rejection: pass.
-- Conditioning Agility preview, explicit approval, Other/Planned record with null RPE: pass.
-- Export/import and simulated reload preserve mapping and history; all 14 modules at 390px without horizontal overflow or uncaught page errors: pass.
-- V2.7 focused regression prior to final label/conditioning-note-only patch: migration, Today, theme, history undo, backup reminder, file validation, restore approval, legacy paste import, navigation and simulated conflict: pass.
-- Four earlier regression scripts prior to final label/conditioning-note-only patch: V2.5 profile/generator/conditioning/trend and visual sample; V2.0 Coach progression/approval/audit/guards; V1.8.9 calendar, templates, sports, analytics, CSV; V1.8.2/1.8.6 migration, guided timer, inventory, readiness, backup, conflict guard: pass.
-- Final focused V2.9 suite re-run after actual-date analytics label and calendar conditioning-note patch: pass.
-- Native Node Web Crypto existing backup-crypto.test.cjs: roundtrip, salt/IV, wrong passphrase, tamper, invalid KDF/IV, limits: pass.
-- Final source hash and canonical embedded module hashes checked before push.
+## Executed on final source
+- Baseline V2.9 Pages deployment success confirmed; local baseline Git blob matched.
+- Node --check inline script; sync-embedded.py --check, module/source hash verification: pass.
+- Chromium 320x844, set_content with mock localStorage and synthetic legacy block fixture: V2.9 history unchanged, missing lifecycle baseline remains unknown; Today/Coach/Program links; goal tracking/escape of HTML-like text, archive/reactivate; explicit current-target capture (Captured); partial actual, missed skip/reopen; weekly review and premature close guard; close reviewed past block; next candidate from 0/6 complete slots suggests 2 days and audit with rationale: pass.
+- Same-week reschedule: rejects collision with another resistance slot; moves untouched missed slot to current date with check-in, retains original captured baseline/history, updates calendar weekday and draft date; explicit Today agenda open: pass.
+- New two-week block captures Original baselines; performance text report download content; bad cross-reference backup rejected without data mutation; valid backup import and mock reload preserve lifecycle; 320px no horizontal overflow in Program, simulated storage conflict does not overwrite sentinel, no uncaught page errors: pass.
+- Adjacent applied-block Sunday-to-Monday spacing guard rejects preview: pass.
+- Six older Chromium suites rerun on final source (exit status 0 each): V2.9 flexible multiweek/deload/two-day/stale preview/conditioning; V2.7 UI/theme/undo/backup/restore; V2.5 profile/program/conditioning/trend; V2.0 Coach/progression/audit/guards; V1.8.9 calendar/sports/analytics/CSV; V1.8.2–1.8.6 migration/guided timer/equipment/readiness/backup/conflict. 390px mobile layout and navigation covered. Version expectations adapted for new release. Harnesses use mock storage; real browser persistence was not exercised.
+- Native Node Web Crypto existing backup-crypto.test.cjs: Unicode roundtrip, salt/IV randomization, wrong passphrase, ciphertext tamper, invalid KDF/IV and size/passphrase guards: pass.
 
-## Pending
-Actual Android/installed hosted runtime, real storage/crypto, concurrent tabs, complete accessibility and exercise/conditioning content review, exhaustive plan boundary and failure cases (including used drafts across multiple weeks, storage quota, invalid imported mappings), flexible slot rescheduling/deletion, full validated sport-specific programs and high-impact/speed/power exercise protocols. V2.9 provides scheduling and educational conditioning candidates only, not a coaching prescription. No runtime dependencies or service worker. Do not downgrade new backups without preserving a copy.
+## Limitations / pending
+Physical phone/hosted HTTPS acceptance, real browser storage and concurrency/quota, browser encrypted backup end-to-end, all lifecycle edge cases (including actuals revised after close, duplicate snapshots, alternate date boundaries, missing drafts), independent security/accessibility/visual and conditioning review. No full exercise-level baseline for legacy or new blocks, no cross-week reschedule, no block delete, no automatic load progression, no deduplication of session counts. Next-block heuristic is not clinical or validated coaching. Closing a block does not globally lock editing in previous modules. Audit is local, not tamper-evident. No offline guarantee.
 
 ## Mobile acceptance
-Back up prior JSON and optionally encrypted backup. Refresh to 2.9.0; inspect previous history, equipment and profile. Set Calendar Monday anchor if absent. In Program select a future week, 2–8 weeks, two or three separated days, phase and optional sport day. Preview only at first; apply only if desired and drafts are not needed. Confirm Calendar/Train dates, planned vs completed sports, Coach guard, History. In Conditioning preview a domain and add as Planned; do not invent actual RPE. Validate exported backup and preserve it privately. Close/reopen and verify.
+Backup existing data; refresh 3.0.0; verify previous history and blocks. More > Program: create goal, inspect Weekly review and baseline provenance, preview a future block; apply only if desired. On a disposable missed slot test skip/reopen and rescheduling within same week (do not modify real history to test). Check Today agenda, Coach reasons, report and JSON backup. Verify existing app install, close/reopen, real persistence, and encrypted backup validation without restoring over real data. Never share backup/passphrase publicly.

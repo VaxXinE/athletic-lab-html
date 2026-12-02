@@ -15,7 +15,8 @@ html = original
 for name, begin, end in [('theme.css', '/* BEGIN EMBEDDED theme.css */', '/* END EMBEDDED theme.css */'),
                          ('backup-crypto.js', '// BEGIN EMBEDDED backup-crypto.js', '// END EMBEDDED backup-crypto.js'),
                          ('extension.js', '// BEGIN EMBEDDED extension.js', '// END EMBEDDED extension.js'),
-                         ('planner.js', '// BEGIN EMBEDDED planner.js', '// END EMBEDDED planner.js')]:
+                         ('planner.js', '// BEGIN EMBEDDED planner.js', '// END EMBEDDED planner.js'),
+                         ('lifecycle.js', '// BEGIN EMBEDDED lifecycle.js', '// END EMBEDDED lifecycle.js')]:
     start = begin + '\n'
     if html.count(start) != 1 or html.count(end) != 1:
         raise SystemExit('Missing or duplicate marker: ' + name)
