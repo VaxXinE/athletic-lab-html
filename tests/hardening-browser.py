@@ -22,7 +22,7 @@ with sync_playwright() as w:
   if not a.count():click('[data-act="navMore"]')
   a.click()
  def data():return json.loads(p.evaluate('(k)=>localStorage.getItem(k)',KEY))
- assert '3.3.0' in p.locator('.hero').inner_text()
+ assert '3.3.5' in p.locator('.hero').inner_text()
  nav('Train');click('[data-stage="1"]');p.locator('[data-smart]').check();
  # Imported/custom target must be inert in Guided mode.
  raw=data();raw['drafts']['1-0']['items'][0]['t']='<img src=x id=target-injection>'

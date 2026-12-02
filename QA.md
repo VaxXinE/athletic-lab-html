@@ -1,29 +1,21 @@
-# QA — v3.3.0
-Baseline 896f4db6d11e93babf353b6d3a4bde3cbab92231 (Pages success verified). Final HTML Git blob 064a0e3e62421b676a2e0e176e6fdf72ca56cb95.
+# QA — v3.3.5 Visual Coaching
+
+Baseline live v3.3.0 bf493e6454edd59e58bc4f65804d52a891046e6b. Isolated v3.3.1 preview commit 0bb29956ed2c4434725a333732323f993362eb58; Pages deployment success observed. Final tested index.html Git blob 9ab22315d6fdd8b1d738e76cf46a3d6b3fd38f9e.
 
 ## Executed
-- Baseline local Git blob matched remote. Node --check inline script and sw.js; sync-embedded.py --check: pass.
-- Seven previous Chromium suites re-run on final HTML: V1.8.2–V1.8.6 guided timer, equipment, recovery and backup; V1.8.9 calendar/sports/CSV; V2.0 Coach; V2.5 profile/generator/conditioning; V2.7 UI, undo, backup and restore; V2.9 flexible multiweek/conditioning; V3.0 lifecycle/weekly review. All pass. Synthetic baseline files match exact Git blob IDs; portable tests/regression scripts executed with AL_FIXTURES pointing to those files. One fixture-path conversion bug fixed and its suite re-run. No user training data used.
-- tests/hardening-browser.py: Chromium 320px, set_content, mock localStorage, synthetic payload: escaped custom target in Guided mode, reduced-motion final frame, aria-pressed and labels, storage failure feedback and retry, insecure-context checkpoint rejection, 14 modules without horizontal overflow, simulated storage event conflict, running timer cap 3600 seconds, startup/Analytics with 500 synthetic snapshots, 60 finite distinct pose pairs (26 coordinates), 38 visual comparisons and 22 written corrections: pass. Structural visual check, not joint-motion accuracy or full accessibility audit.
-- tests/local-first.test.cjs: simulated IndexedDB transaction completion, two-generation checkpoint, duplicate suppression, abort/quota and conflict rollback, record rejection, connection close; simulated service worker install/activate, scoped cleanup, network-first, offline fallback, 404 not cached, URL/method allowlist, missing cache 503, invalid install rejection: pass. No real IndexedDB, Cache API or service worker lifecycle test.
-- tests/backup-crypto.test.cjs: real Node Web Crypto, Unicode roundtrip, random salt/IV, wrong passphrase, tamper, KDF/IV validation and size/length guards: pass.
-- Hosted localhost navigation attempted normally; Chromium returned ERR_BLOCKED_BY_ADMINISTRATOR. No bypass attempted. Real storage, offline reload and secure-context browser crypto remain pending.
+- Baseline live HTML matches Git blob 064a0e3e62421b676a2e0e176e6fdf72ca56cb95. JavaScript syntax and embedded/CSP synchronization passed.
+- Chromium set_content, mock localStorage, viewport 320 and 390 px: all 60 main exercise guides and 10 distinct warm-up/cool-down guides present with two SVG frames, three Indonesian steps, focus, breathing, caution and external reference link. Light practice uses first enabled exercise guide. Links HTTPS, no opener/referrer; no auto-loaded iframe/video/audio. 26 main exercises have direct video or titled video-guide links; 7 additional main exercises have specific guide or variant reference; 27 main exercises have catalog fallback. Four warm-up/cool-down guides have grouped NHS reference; other six catalog fallback. Source titles/URLs checked via public web search; video playback and precise form match not tested.
+- Sample guide per library page: reduced motion, scrub state, muscle map, form modes, mobile width. Guided cue before logging, synthetic set completion, snapshot and no page errors. tests/visual-coaching.py.
+- Seven regression suites re-run on final source, all exit 0: migration/guided timer/equipment, calendar/sports/analytics/CSV, adaptive Coach, profile/program/conditioning, UI/theme/backup/undo, multiweek planner, lifecycle. Version assertions updated to 3.3.5; one wall-push-up SVG count assertion scoped to Form Check because static pair now persists; familiar Kesalahan umum label retained.
+- tests/hardening-browser.py passed: escaped custom target, reduced motion, form pressed state, quota failure/retry, checkpoint unsupported context, 14 modules, timer cap, 500-snapshot smoke test and structural 60 pose pairs / 38 visual comparisons / 22 written-only.
+- Node backup-crypto.test.cjs and local-first.test.cjs passed (native Web Crypto, mock IndexedDB and cache/fetch).
+- Inspected sample Goblet Squat screenshot at 390 px, increased pilot viewbox framing; final SVG illustration remains schematic, not a motion-capture model. Visual inspection did not cover every individual pose.
+
+## Pending / scope
+- First-glance comprehension is a human acceptance criterion, not demonstrated by structural tests. Need user to interpret preparation, movement, return, breathing and error before playback. Seven main pilot figures redesigned and manually cropped; remaining 63 guides use prior schematic geometry with new instructions, not new professional human animations. Only the seven pilot guides have hand-placed directional arrows; remaining guides use movement caption/steps. 38/60 main visual form comparisons preserved, selected body region markers; 22/60 still textual correction only. Anatomical map labels localized; existing anatomy/classifications retained, not newly calibrated. No new original human video assets or embedded external player. No unsupported claim that all links have playable exact-variant video; external internet/provider access required. No professional biomechanical review, full accessibility/actual Android acceptance, actual storage, real service worker or browser encrypted backup lifecycle verification. V3.3 audit residual risks remain.
 
 ## Reproduce
-From a full Git checkout (not a shallow clone):
-```
-python3 scripts/sync-embedded.py --check
-node tests/backup-crypto.test.cjs
-node tests/local-first.test.cjs
-python3 tests/hardening-browser.py
-for test in tests/regression/*.py; do
-  [ "$test" = tests/regression/fixtures.py ] || python3 "$test" || exit 1
-done
-```
-Browser tests require Python Playwright and a local Chromium executable (CHROMIUM_PATH, defaults to /usr/bin/chromium). These are development tools, not runtime dependencies. Test suites use synthetic fixtures and mock localStorage. The baseline Git history is the default fixture source; AL_FIXTURES is an optional verified development fixture directory.
+Run python3 scripts/sync-embedded.py --check; node tests/backup-crypto.test.cjs; node tests/local-first.test.cjs; python3 tests/visual-coaching.py; python3 tests/hardening-browser.py; each tests/regression/*.py except fixtures.py. Python Playwright/Chromium required for development only; full Git history or exact AL_FIXTURES directory required for baseline fixtures.
 
-## Residual risk / pending
-Actual installed Android/iOS and HTTPS acceptance; real IndexedDB transactions, quota, eviction and service-worker install/update/offline/unregister; true concurrent tabs; benchmark on phone and high-volume data; full accessibility review, manual content and biomechanical review of 60 movements; 22 individual visual form comparisons still text-only; independent security audit. Checkpoint is explicit, not authoritative migration or automatic recovery. localStorage compare-before-write is non-atomic. Both stores are plaintext, origin-scoped, may be erased together, not a substitute for encrypted external backup. Offline is optional experimental HTML shell only; no background sync, no cached personal data and no guarantee of offline availability. Network failures may serve an older cached version; check version and do not train in stale versions when updating. See AUDIT.md.
-
-## Physical-device acceptance before trusting the experimental features
-Export private JSON/encrypted backup before refresh. Verify V3.3 data and routines. More > History > Local-first recovery: save checkpoint, make a harmless test change, save again, download latest/previous and validate in existing restore preview without applying. Enable offline only if desired; check worker status, close/reopen, test airplane mode/reload, restore connectivity and verify version. Disable offline if update issues occur; close all app tabs and reopen online. Verify actual data across termination and failed/incorrect passphrase on encrypted backup. Do not clear site data merely to test offline. Test animation and guided input with representative exercises; stop if pain or discomfort.
+## Mobile acceptance
+Backup privately. Refresh main to 3.3.5. In Train or Library open Teknik & Instruksi, inspect static pair before animation. Explain setup, movement and return in own words; check breathing and caution. Open reference manually to compare the exact variation; never follow a variant that conflicts with available equipment or comfort. Check Guided mode next exercise and saved history. If a guide is confusing, report its exact name and what part was unclear. Preview at /preview/ stays isolated from live storage key; no import of actual backups. Same origin is not a separate security boundary.

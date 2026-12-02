@@ -1,8 +1,21 @@
-# Athletic Lab — Personal Athletic Operating System v3.3.0
+# Athletic Lab — Personal Athletic Operating System v3.3.5
 
 Local-only personal training prototype. Separate from official native Athletic Lab. Static HTML/CSS/JS, localStorage, GitHub Pages. No backend, paid service, external runtime dependency or AI API. V3.3 adds an opt-in experimental service worker for the public HTML shell only. For healthy adults; not clinical or professional coaching advice.
 
-## V3.1–V3.3 Quality & Reliability Release (current)
+## V3.3.1–V3.3.5 Visual Coaching (current)
+
+Main app: https://vaxxine.github.io/athletic-lab-html/ . Isolated seven-exercise V3.3.1 visual preview: https://vaxxine.github.io/athletic-lab-html/preview/ . Preview uses a different storage key, does not use the live checkpoint/offline actions, and is not a separate origin/security boundary. Do not import private backups there.
+
+- V3.3.1: 60 main exercises plus 10 distinct warm-up/cool-down entries now use a static two-frame quick guide, specific Indonesian steps, focus cue, breathing, error and correction. Practice set reuses the first enabled exercise. Seven Full Body A figures use redesigned, cropped schematic drawings and hand-placed direction arrows; remaining 63 entries retain previous schematic geometry with new instructions/captions.
+- V3.3.2: 26 main entries have a specific external video or titled video-guide link, 7 additional main entries have a specific guide or variant reference, 27 main entries have clearly marked catalog fallback. Four warm-up/cool-down entries link to grouped NHS guidance; six use catalog fallback. URLs and titles checked against public source results, not playback or exact-variation acceptance. No copied video, automatic player, remote media request before deliberate link navigation or expanded CSP network permissions. Sources are recorded per exercise in src/coaching.js; links open separately without opener/referrer.
+- V3.3.3: 38/60 existing visual comparisons retained; selected body-area rings and short specific correction added, 22/60 written-only when 2D is inadequate. Rings are attention cues, not angle measurement or detection.
+- V3.3.4: localized muscle map/labels, seven pilot views have larger consistent framing. Existing qualitative anatomy and other schematic view orientations retained; not new calibrated human models.
+- V3.3.5: same quick card in Train, Library, warm-up/cool-down; Guided Mode shows focus before logging, full guide one tap away. Animation is manually started, has endpoint pauses, speed/scrub and reduced motion. No workout policy, sets/reps prescription, storage schema/key, install identity, checkpoint, service worker, or existing engine change.
+- Test evidence: 70/70 guide structure at 320/390px, sample mode interactions, guided logging, all seven historical regression suites plus hardening, native Node crypto/mock API tests. See QA.md for final source hash and exact limitations. First-glance comprehension, remaining human/pose quality, all 22 unavailable error diagrams, exact video match/playback and professional review remain open. No claim of professional form instruction or production acceptance.
+
+Maintain `src/coaching.js` and `src/theme.css`; regenerate standalone index and CSP via `python3 scripts/sync-embedded.py`. Run `python3 tests/visual-coaching.py` with Playwright/Chromium. Older release sections below are historical; this section supersedes old visual and QA details.
+
+## V3.1–V3.3 Quality & Reliability Release (historical)
 
 All 14 modules and existing v1 storage schema/key are retained. Prior release sections below are historical; the current release supersedes their statements about offline support, visual counts and tests.
 

@@ -18,7 +18,7 @@ with sync_playwright() as w:
  state['html']=new
  if url:page.reload(wait_until='domcontentloaded')
  else:page.set_content(new)
- assert_text('.hero','3.3.0'); assert len(json.loads(page.evaluate("localStorage.getItem('athletic-lab-v18-local-1')"))['history'])==1
+ assert_text('.hero','3.3.5'); assert len(json.loads(page.evaluate("localStorage.getItem('athletic-lab-v18-local-1')"))['history'])==1
  print('migration',flush=True)
  click('[data-stage="1"]');check('[data-smart]');assert_text('#view','Set 2/3');fill('[data-k="kg"]','5');fill('[data-k="a"]','12');fill('[data-k="rir"]','3');click('[data-act="completeSmart"]');assert_text('#view','Set 3/3');assert_text('#timerlabel','Goblet Squat');data=json.loads(page.evaluate("localStorage.getItem('athletic-lab-v18-local-1')"));assert data['drafts']['1-0']['items'][0]['sets'][1]['done'];assert data['extra']['runs'];
  if url:page.reload(wait_until='domcontentloaded')
